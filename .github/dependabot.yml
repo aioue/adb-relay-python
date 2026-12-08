@@ -1,0 +1,21 @@
+version: 2
+
+# Weekly, one PR per ecosystem for minor and patch updates, majors one by one.
+# bot-pr-merge.yml merges green minor and patch PRs and leaves majors for
+# review. The cooldown makes a release survive a few days before it is
+# proposed: most compromised packages are pulled within that window. Security
+# updates ignore schedule, groups and cooldown.
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/London
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]

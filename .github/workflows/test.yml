@@ -1,5 +1,7 @@
 name: test
 on:
+  # Started by bot-pr-merge.yml after a Dependabot merge, which raises no push.
+  workflow_dispatch:
   push:
   pull_request:
 permissions:
